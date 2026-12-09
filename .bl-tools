@@ -1,1 +1,3 @@
 debian-forky
+# pefile and capstone, to check the extractor's own PE parser and decoder against
+binary-analysis
