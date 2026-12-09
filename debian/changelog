@@ -1,3 +1,12 @@
+i915-legacy-oled (0.6) unstable; urgency=medium
+
+  * The panel data extractor reads the driver through upstream's
+    binary_backend.py: with pefile and capstone where installed, otherwise
+    with the local PE reader and x86-64 decoder, which move from upstream/
+    to local_backend/ (ret imm16 now decoded at its full length).
+
+ -- Johannes Dahl <muusik@gmail.com>  Wed, 09 Dec 2026 10:45:00 +0000
+
 i915-legacy-oled (0.5) unstable; urgency=medium
 
   * Build on kernels before 7.3.5 again: upstream's hunks for

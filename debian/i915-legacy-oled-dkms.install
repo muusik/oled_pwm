@@ -1,7 +1,10 @@
-prepare-source.sh usr/src/i915-legacy-oled-0.5/
-patches usr/src/i915-legacy-oled-0.5/
-upstream/linux-legacy-oled-brightness.patch usr/src/i915-legacy-oled-0.5/upstream/
+prepare-source.sh usr/src/i915-legacy-oled-0.6/
+patches usr/src/i915-legacy-oled-0.6/
+upstream/linux-legacy-oled-brightness.patch usr/src/i915-legacy-oled-0.6/upstream/
 upstream/extract_panel_prop.py usr/share/i915-legacy-oled/
-upstream/x86_64_decode.py usr/share/i915-legacy-oled/
+upstream/binary_backend.py usr/share/i915-legacy-oled/
+upstream/backend_lib.py usr/share/i915-legacy-oled/
+local_backend/backend_local.py usr/share/i915-legacy-oled/
+local_backend/x86_64_decode.py usr/share/i915-legacy-oled/
 i915-legacy-oled-fetch usr/sbin/
 modprobe.d/i915-legacy-oled.conf usr/lib/modprobe.d/

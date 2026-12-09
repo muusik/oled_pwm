@@ -40,11 +40,17 @@ copy in this repository, so the module is Debian's i915 of the same kernel plus 
   applied where they apply (up to 7.3.4), otherwise the first of =patches/aux-backlight/= that does.
 - =upstream/= :: the fork
   [[https://github.com/muusik/oled_pwm_extract_panel_prop][oled_pwm_extract_panel_prop]] as a git
-  submodule: upstream at its commit =a350d0e= (2026-03-28) plus =extract_panel_prop.py= (with its
-  x86-64 decoder =x86_64_decode.py=) and =download_panel_prop.sh= (MIT), which generate the panel
-  values from Lenovo's driver package instead of numbers kept in a script. Upstream's files state no
-  license, beyond the two files the patch adds (MIT), so they are not copied into this repository:
-  clone with =--recurse-submodules=, or =git submodule update --init=.
+  submodule: upstream at its commit =a350d0e= (2026-03-28) plus =extract_panel_prop.py= (which reads
+  the driver through =binary_backend.py=, with pefile and capstone in =backend_lib.py=) and
+  =download_panel_prop.sh= (MIT), which generate the panel values from Lenovo's driver package
+  instead of numbers kept in a script. Upstream's files state no license, beyond the two files the
+  patch adds (MIT), so they are not copied into this repository: clone with =--recurse-submodules=,
+  or =git submodule update --init=.
+- =local_backend/= :: the extractor's local backend, a small PE reader (=backend_local.py=) and
+  x86-64 decoder (=x86_64_decode.py=) without libraries, installed next to it: =binary_backend.py=
+  uses pefile and capstone where they are installed and this otherwise, with the same output. It is
+  kept here rather than in the fork, so that what is offered upstream relies on maintained libraries
+  only. =compare_backends.py= checks it against them (/Test/).
 - =upstream/linux-legacy-oled-brightness.patch= :: upstream's patch; its hunk for the Xe driver is
   not applied.
 - =patches/aux-backlight/7.3.5.patch= :: upstream's hunks for =intel_dp_aux_backlight.c= (the
@@ -83,10 +89,10 @@ copy in this repository, so the module is Debian's i915 of the same kernel plus 
 * Install on the laptop
 
 Build the package here (=./build-deb.sh=, in a checkout with its submodule), copy
-=dist/i915-legacy-oled-dkms_0.5_all.deb= over and, as root:
+=dist/i915-legacy-oled-dkms_0.6_all.deb= over and, as root:
 
 #+begin_src sh
-apt install ./i915-legacy-oled-dkms_0.5_all.deb
+apt install ./i915-legacy-oled-dkms_0.6_all.deb
 #+end_src
 
 The installation downloads Lenovo's driver package (about 330 KB, through =https_proxy= if set),
@@ -175,6 +181,16 @@ Run it on the host: it needs Podman for the test container, which bread_ladder s
 first when =dpkg-buildpackage= is there; without it, it tests the =.deb= already in =dist/=, built
 in a session with =./build-deb.sh=. With =BL_APT_PROXY= set to an apt-cacher-ng
 (=http://host:3142=), the image's apt goes through it; without it, straight to Debian's mirrors.
+
+The extractor's local backend against pefile and capstone, in a session (its =binary-analysis=
+toolset) or wherever both are installed, on the =PanelDriver.sys= of Lenovo's package (unpacked with
+=innoextract=): the same functions, and every instruction both decode the same. Instructions only
+the libraries know (=movnti=, =prefetchnta=, =lock or=, =rol=, =ror=; none in the code the extractor
+runs) are counted, not errors.
+
+#+begin_src sh
+local_backend/compare_backends.py app/PanelDriver.sys
+#+end_src
 
 * License
 
