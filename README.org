@@ -50,7 +50,9 @@ copy in this repository, so the module is Debian's i915 of the same kernel plus 
   x86-64 decoder (=x86_64_decode.py=) without libraries, installed next to it: =binary_backend.py=
   uses pefile and capstone where they are installed and this otherwise, with the same output. It is
   kept here rather than in the fork, so that what is offered upstream relies on maintained libraries
-  only. =compare_backends.py= checks it against them (/Test/).
+  only. =compare_backends.py= checks it against them (/Test/). The package does not recommend
+  =python3-pefile= or =python3-capstone= (a decision of 2026-12-09): on the laptop it runs the local
+  backend unless both happen to be installed.
 - =upstream/linux-legacy-oled-brightness.patch= :: upstream's patch; its hunk for the Xe driver is
   not applied.
 - =patches/aux-backlight/7.3.5.patch= :: upstream's hunks for =intel_dp_aux_backlight.c= (the
