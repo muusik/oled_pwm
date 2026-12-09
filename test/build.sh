@@ -11,7 +11,7 @@ set -o pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(dirname "$here")
-kver=${1:-7.3.4+deb14-amd64}
+kver=${1:-7.3.6+deb14-amd64}
 # Lenovo's driver package, downloaded by the first run and given to the
 # package's cache in the container after that: the download is from Lenovo.
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/oled_pwm
